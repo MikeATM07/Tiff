@@ -5,13 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0a0505">
-<script>
-  /* Reopened in the real browser after the tip: skip the page, go straight to OF */
-  if (/[?&]go=1/.test(location.search) && !/Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Snapchat|Twitter/i.test(navigator.userAgent || '')) {
-    document.documentElement.style.cssText = 'visibility:hidden;background:#070404';
-    location.replace('https://onlyfans.com/tiffany.afk/c6');
-  }
-</script>
 <title>Tiffany</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -195,7 +188,7 @@
 <div id="gate" class="gate" hidden role="dialog" aria-modal="true"></div>
 
 <script>
-  var OF_URL = 'https://onlyfans.com/tiffany.afk/c6';
+  var OF_URL = location.origin + '/go';
   var gate = document.getElementById('gate');
   var built = false;
   var IN_APP = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|Bytedance|Snapchat|Twitter/i.test(navigator.userAgent || '');
@@ -217,6 +210,13 @@
   }
   function closeGate(){ gate.hidden = true; }
   function track(n){ try { if (window.umami) umami.track(n); } catch(e){} }
+  var armTimer;
+  function armRetry(){
+    clearTimeout(armTimer);
+    armTimer = setTimeout(showRetry, 10000);
+  }
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) clearTimeout(armTimer); });
+  window.addEventListener('pagehide', function(){ clearTimeout(armTimer); });
   var retryTimer;
   function showRetry(){
     gate.innerHTML =
@@ -239,7 +239,7 @@
     if (/Instagram/i.test(ua)) {
       track('inapp-instagram');
       window.location.href = 'instagram://extbrowser/?url=' + encodeURIComponent(OF_URL);
-      setTimeout(showRetry, 1500);
+      armRetry();
       return;
     }
     if (/Android/i.test(ua)) {
@@ -251,7 +251,7 @@
     if (/iPhone|iPad|iPod/i.test(ua)) {
       track('inapp-ios');
       window.location.href = 'x-safari-' + OF_URL;
-      setTimeout(showRetry, 1500);
+      armRetry();
       return;
     }
     window.location.href = OF_URL;

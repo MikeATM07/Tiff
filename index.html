@@ -52,7 +52,7 @@
 
   /* Hero card */
   .of {
-    position:relative; display:block; height:clamp(330px, 54svh, 430px); border-radius:26px; overflow:hidden;
+    position:relative; display:block; height:clamp(300px, 50svh, 400px); border-radius:26px; overflow:hidden;
     color:#fff; isolation:isolate;
     background:#1a0306 url("of.jpg") center 22%/cover no-repeat;
     border:1px solid rgba(255,42,69,.55);
@@ -72,13 +72,12 @@
 
   .btn {
     position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; gap:10px;
-    width:100%; margin-top:9px; padding:13px 14px; border-radius:999px; text-decoration:none; color:#fff;
-    font-size:13px; font-weight:900; letter-spacing:1.6px; text-transform:uppercase; white-space:nowrap;
+    width:100%; margin-top:2px; padding:16px 14px; border-radius:999px; text-decoration:none; color:#fff;
+    font-size:14px; font-weight:900; letter-spacing:2px; text-transform:uppercase; white-space:nowrap;
     transition:transform .15s;
   }
   .btn:active { transform:scale(.98); }
   .btn svg { width:18px; height:18px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
-  .btn-free { background:rgba(74,4,16,.55); border:1px solid rgba(255,42,69,.7); }
   .btn-vip {
     background:linear-gradient(135deg, var(--red2), var(--red) 45%, var(--blood));
     box-shadow:0 10px 28px rgba(227,18,45,.5);
@@ -89,9 +88,6 @@
     transform:skewX(-20deg); animation:shine 3.2s ease-in-out infinite;
   }
   @keyframes shine { 0%{left:-60%} 55%,100%{left:130%} }
-  .btn-tg { background:rgba(7,4,4,.55); border:1px solid rgba(255,255,255,.22); color:#f4e9e9; }
-  .btn-tg b { font-weight:900; }
-  .btn-tg i { font-style:normal; font-weight:600; letter-spacing:.8px; text-transform:none; opacity:.9; }
 
   /* Socials */
   .sep { display:flex; align-items:center; gap:12px; margin:24px 6px 16px; font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--muted); }
@@ -145,7 +141,7 @@
     .handle { margin-top:10px; }
     footer { margin-top:18px; }
   }
-  @media (max-width:380px){ .of-title { font-size:16px; letter-spacing:1.5px; } .btn { font-size:12px; letter-spacing:1.1px; gap:8px; } .btn-tg i { letter-spacing:.4px; } }
+  @media (max-width:380px){ .of-title { font-size:16px; letter-spacing:1.5px; } .btn { font-size:12px; letter-spacing:1.1px; gap:8px; } }
   @media (prefers-reduced-motion:reduce){ *, body::before { animation:none !important; } }
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="949b9be7-694b-4928-ae67-bcce1cd70064"></script>
@@ -161,9 +157,7 @@
   <div class="of">
     <div class="of-body">
       <p class="of-title">Just you &amp; Mommy</p>
-      <a class="btn btn-free" href="#" data-umami-event="click-free" onclick="openGate(event,'free')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Mommy&#39;s World Free</a>
       <a class="btn btn-vip" href="#" data-umami-event="click-vip" onclick="openGate(event,'vip')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Mommy&#39;s World VIP</a>
-      <a class="btn btn-tg" href="https://t.me/+EKEzETfx-epjNjMx" data-umami-event="click-telegram" rel="noopener nofollow" onclick="openTg(event)"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span><b>My Telegram</b> <i>&middot; Good Boys Only</i></span></a>
     </div>
   </div>
 
@@ -210,14 +204,6 @@
     gate.hidden = false;
   }
   function closeGate(){ gate.hidden = true; }
-  function openTg(e){
-    if (!IN_APP) return;
-    e.preventDefault();
-    var web = 'https://t.me/+EKEzETfx-epjNjMx';
-    var t = setTimeout(function(){ if (!document.hidden) window.location.href = web; }, 900);
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) clearTimeout(t); });
-    window.location.href = 'tg://join?invite=EKEzETfx-epjNjMx';
-  }
   function track(n){ try { if (window.umami) umami.track(n); } catch(e){} }
   var armTimer;
   function armRetry(){
